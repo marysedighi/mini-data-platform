@@ -7,3 +7,8 @@ tests/__pycache__/
 practice/
 .DS_Store
 data/spark/
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
