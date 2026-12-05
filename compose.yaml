@@ -49,6 +49,7 @@ services:
       PYTHONPATH: /opt/airflow
       GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/.config/gcloud/application_default_credentials.json
       GOOGLE_CLOUD_PROJECT: mini-data-platform-507211
+      GCP_SERVICE_ACCOUNT: airflow-etl@mini-data-platform-507211.iam.gserviceaccount.com
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./src:/opt/airflow/src

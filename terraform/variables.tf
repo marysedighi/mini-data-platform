@@ -15,3 +15,8 @@ variable "dataset_id" {
   type        = string
   default     = "mini_data_platform"
 }
+
+variable "developer_email" {
+  description = "Google account authorized to impersonate Airflow"
+  type        = string
+}

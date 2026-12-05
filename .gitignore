@@ -12,3 +12,5 @@ data/spark/
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.tfvars
+*.tfvars.json
