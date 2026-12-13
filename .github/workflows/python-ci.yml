@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -30,3 +30,17 @@ jobs:
            
       - name: Run main script
         run: python -m src.main
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build API image
+        run: docker build -t mini-data-platform-api .
+
+      - name: Build Airflow image
+        run: docker build -t mini-data-platform-airflow ./airflow
