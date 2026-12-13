@@ -44,3 +44,28 @@ jobs:
 
       - name: Build Airflow image
         run: docker build -t mini-data-platform-airflow ./airflow
+
+  
+  terraform-validate:
+    needs: docker-build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize Terraform
+        run: terraform init -backend=false -input=false 
+
+      - name: Validate Terraform
+        run: terraform validate
